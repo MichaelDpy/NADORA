@@ -9,5 +9,6 @@ router.post('/check-out', requireRole('perawat'), c.checkOut);
 router.post('/leave', requireRole('perawat'), c.leave);
 router.get('/mine', requireRole('perawat'), c.mine);
 router.get('/monitor', requireRole('karu'), c.monitor);
+router.delete('/:id', requireRole('karu'), c.remove);
 
 module.exports = router;

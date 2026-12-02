@@ -33,9 +33,19 @@
           <div class="text-xs text-muted">${UI.escapeHtml(c.nurse_name)} · ${UI.fmtDateTime(c.created_at)}</div></div>${UI.badge(c.status)}</div>
         <div class="prose text-sm" style="margin:8px 0">${UI.escapeHtml(c.description)}</div>
         ${c.karu_response ? `<div class="card" style="background:var(--primary-50);padding:10px"><strong class="text-sm">Tanggapan:</strong> <span class="text-sm">${UI.escapeHtml(c.karu_response)}</span></div>` : ''}
-        ${c.status !== 'selesai' ? `<button class="btn btn-sm btn-primary mt-4" data-respond="${c.id}">Tanggapi</button>` : ''}
+        <div class="flex gap-2 mt-4">
+          ${c.status !== 'selesai' ? `<button class="btn btn-sm btn-primary" data-respond="${c.id}">Tanggapi</button>` : ''}
+          <button class="btn btn-sm btn-ghost" data-del="${c.id}">${UI.icon('trash')} Hapus</button>
+        </div>
       </div>`).join('')}</div>`;
     list.querySelectorAll('[data-respond]').forEach((b) => b.onclick = () => respond(b.dataset.respond));
+    list.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => del(b.dataset.del));
+  }
+
+  async function del(id) {
+    if (!(await UI.confirmDialog('Hapus keluhan ini?'))) return;
+    try { await API.del('/api/complaints/' + id); UI.toast('Keluhan dihapus.', 'success'); load(); }
+    catch (e) { UI.toast(e.message, 'error'); }
   }
 
   async function respond(id) {

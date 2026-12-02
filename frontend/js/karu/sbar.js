@@ -44,9 +44,10 @@
           <td style="max-width:260px">${trunc(r.situation, 80)}</td>
           <td class="text-sm">${UI.fmtDateTime(r.created_at)}</td>
           <td>${UI.badge(r.status)}</td>
-          <td class="text-right"><button class="btn btn-sm btn-primary" data-view="${r.id}">Review</button></td>
+          <td class="text-right" style="white-space:nowrap"><button class="btn btn-sm btn-primary" data-view="${r.id}">Review</button> <button class="btn btn-sm btn-ghost" data-del="${r.id}" title="Hapus">${UI.icon('trash')}</button></td>
         </tr>`).join('')}</tbody></table></div>`;
       list.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => view(b.dataset.view));
+      list.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => del(b.dataset.del));
     } catch (e) { list.innerHTML = UI.emptyState('Gagal memuat: ' + e.message); }
   }
 
@@ -74,6 +75,12 @@
         catch (e) { UI.toast(e.message, 'error'); }
       };
     }
+  }
+
+  async function del(id) {
+    if (!(await UI.confirmDialog('Hapus laporan SBAR ini secara permanen?'))) return;
+    try { await API.del('/api/sbar/' + id); UI.toast('Laporan SBAR dihapus.', 'success'); load(); }
+    catch (e) { UI.toast(e.message, 'error'); }
   }
 
   function blk(t, x) { return `<div class="mb-2"><div class="font-semibold text-sm" style="color:var(--primary-700)">${t}</div><div class="prose">${UI.escapeHtml(x)}</div></div>`; }

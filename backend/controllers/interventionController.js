@@ -144,10 +144,15 @@ async function verify(req, res) {
 }
 
 async function remove(req, res) {
-  const nurseId = req.session.user.nurse_id;
+  const u = req.session.user;
   const row = await queryOne('SELECT * FROM nursing_interventions WHERE id = ?', [req.params.id]);
   if (!row) return res.status(404).json({ error: 'Dokumentasi tidak ditemukan.' });
-  if (row.nurse_id !== nurseId) return res.status(403).json({ error: 'Bukan dokumentasi Anda.' });
+  if (u.role === 'karu') {
+    await query('DELETE FROM nursing_interventions WHERE id = ?', [row.id]);
+    await logAudit(req, { action: 'delete', entity: 'nursing_interventions', entityId: row.id, detail: 'Dihapus oleh KARU' });
+    return res.json({ message: 'Dokumentasi intervensi dihapus.' });
+  }
+  if (row.nurse_id !== u.nurse_id) return res.status(403).json({ error: 'Bukan dokumentasi Anda.' });
   if (row.status !== 'draft') return res.status(409).json({ error: 'Hanya draft yang dapat dihapus.' });
   await query('DELETE FROM nursing_interventions WHERE id = ?', [row.id]);
   await logAudit(req, { action: 'delete', entity: 'nursing_interventions', entityId: row.id });

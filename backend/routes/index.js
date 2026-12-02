@@ -39,6 +39,7 @@ router.get('/health', async (req, res) => {
 router.use('/auth', require('./authRoutes'));
 router.use('/dashboard', requireAuth, require('./dashboardRoutes'));
 router.use('/patients', requireAuth, require('./patientRoutes'));
+router.use('/documentation', requireAuth, require('./documentationRoutes'));
 router.use('/sbar', requireAuth, require('./sbarRoutes'));
 router.use('/interventions', requireAuth, require('./interventionRoutes'));
 router.use('/attendance', requireAuth, require('./attendanceRoutes'));

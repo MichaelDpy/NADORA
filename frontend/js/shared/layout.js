@@ -5,6 +5,7 @@ const Layout = (() => {
       { section: 'Utama' },
       { key: 'dashboard', label: 'Dashboard', icon: 'dashboard', href: 'dashboard.html' },
       { section: 'Supervisi' },
+      { key: 'dokumentasi', label: 'Dokumentasi Pasien', icon: 'pasien', href: 'dokumentasi.html' },
       { key: 'sbar', label: 'Monitoring SBAR', icon: 'sbar', href: 'sbar.html' },
       { key: 'intervensi', label: 'Monitoring Intervensi', icon: 'intervensi', href: 'intervensi.html' },
       { key: 'absensi', label: 'Monitoring Absensi', icon: 'absensi', href: 'absensi.html' },
@@ -22,6 +23,7 @@ const Layout = (() => {
       { section: 'Dokumentasi' },
       { key: 'sbar', label: 'Laporan SBAR', icon: 'sbar', href: 'sbar.html' },
       { key: 'intervensi', label: 'Intervensi Keperawatan', icon: 'intervensi', href: 'intervensi.html' },
+      { key: 'dokumentasi', label: 'Dokumentasi Pasien', icon: 'pasien', href: 'dokumentasi.html' },
       { section: 'Aktivitas' },
       { key: 'absensi', label: 'Absensi', icon: 'absensi', href: 'absensi.html' },
       { key: 'jadwal', label: 'Jadwal Dinas', icon: 'jadwal', href: 'jadwal.html' },
@@ -67,7 +69,7 @@ const Layout = (() => {
         <div class="sidebar__logo">${UI.icon('heart')}</div>
         <div>
           <div class="sidebar__title">NADORA</div>
-          <div class="sidebar__subtitle">Nursing Supervision System</div>
+          <div class="sidebar__subtitle">Nursing Assessment, Documentation, and Responsive Action</div>
         </div>
       </div>
       <div class="sidebar__role">${UI.icon(role === 'karu' ? 'monitoring' : 'profil')}<span>${roleLabel} · ${UI.escapeHtml(currentUser.unit || '')}</span></div>

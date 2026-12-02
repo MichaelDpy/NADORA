@@ -38,12 +38,20 @@
       renderRecap(recap);
       if (!data.length) { list.innerHTML = UI.emptyState('Tidak ada data kehadiran sesuai filter.', 'absensi'); return; }
       list.innerHTML = `<div class="table-wrap"><table class="table">
-        <thead><tr><th>Tanggal</th><th>Perawat</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Ket.</th></tr></thead>
+        <thead><tr><th>Tanggal</th><th>Perawat</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Ket.</th><th></th></tr></thead>
         <tbody>${data.map((r) => `<tr>
           <td>${UI.fmtDate(r.work_date)}</td><td><strong>${UI.escapeHtml(r.nurse_name)}</strong></td>
           <td>${r.check_in ? UI.fmtTime(r.check_in) : '—'}</td><td>${r.check_out ? UI.fmtTime(r.check_out) : '—'}</td>
-          <td>${UI.badge(r.status)}</td><td class="text-sm text-muted">${UI.escapeHtml(r.note || '-')}</td></tr>`).join('')}</tbody></table></div>`;
+          <td>${UI.badge(r.status)}</td><td class="text-sm text-muted">${UI.escapeHtml(r.note || '-')}</td>
+          <td class="text-right"><button class="btn btn-sm btn-ghost" data-del="${r.id}" title="Hapus">${UI.icon('trash')}</button></td></tr>`).join('')}</tbody></table></div>`;
+      list.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => del(b.dataset.del));
     } catch (e) { list.innerHTML = UI.emptyState('Gagal memuat: ' + e.message); }
+  }
+
+  async function del(id) {
+    if (!(await UI.confirmDialog('Hapus data kehadiran ini?'))) return;
+    try { await API.del('/api/attendance/' + id); UI.toast('Data absensi dihapus.', 'success'); load(); }
+    catch (e) { UI.toast(e.message, 'error'); }
   }
 
   function renderRecap(r) {

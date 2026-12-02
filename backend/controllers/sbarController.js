@@ -129,12 +129,17 @@ async function review(req, res) {
   res.json({ message: 'Laporan berhasil direview.' });
 }
 
-/** DELETE /api/sbar/:id (perawat, hanya draft miliknya) */
+/** DELETE /api/sbar/:id — perawat: hanya draft miliknya; KARU: boleh menghapus laporan apa pun. */
 async function remove(req, res) {
-  const nurseId = req.session.user.nurse_id;
+  const u = req.session.user;
   const row = await queryOne('SELECT * FROM sbar_reports WHERE id = ?', [req.params.id]);
   if (!row) return res.status(404).json({ error: 'Laporan tidak ditemukan.' });
-  if (row.nurse_id !== nurseId) return res.status(403).json({ error: 'Bukan laporan Anda.' });
+  if (u.role === 'karu') {
+    await query('DELETE FROM sbar_reports WHERE id = ?', [row.id]);
+    await logAudit(req, { action: 'delete', entity: 'sbar_reports', entityId: row.id, detail: 'Dihapus oleh KARU' });
+    return res.json({ message: 'Laporan SBAR dihapus.' });
+  }
+  if (row.nurse_id !== u.nurse_id) return res.status(403).json({ error: 'Bukan laporan Anda.' });
   if (row.status !== 'draft') return res.status(409).json({ error: 'Hanya draft yang dapat dihapus.' });
   await query('DELETE FROM sbar_reports WHERE id = ?', [row.id]);
   await logAudit(req, { action: 'delete', entity: 'sbar_reports', entityId: row.id });

@@ -129,4 +129,13 @@ function recap(rows) {
   return r;
 }
 
-module.exports = { today, checkIn, checkOut, leave, mine, monitor };
+/** DELETE /api/attendance/:id (KARU) — hapus satu data kehadiran. */
+async function remove(req, res) {
+  const row = await queryOne('SELECT * FROM attendance WHERE id = ?', [req.params.id]);
+  if (!row) return res.status(404).json({ error: 'Data absensi tidak ditemukan.' });
+  await query('DELETE FROM attendance WHERE id = ?', [row.id]);
+  await logAudit(req, { action: 'delete', entity: 'attendance', entityId: row.id, detail: 'Dihapus oleh KARU' });
+  res.json({ message: 'Data absensi dihapus.' });
+}
+
+module.exports = { today, checkIn, checkOut, leave, mine, monitor, remove };

@@ -114,15 +114,15 @@ async function register(req, res) {
     const full_name = (req.body.full_name || '').trim();
     const username = (req.body.username || '').trim().toLowerCase();
     const password = req.body.password || '';
-    const unit = (req.body.unit || '').trim();
 
     if (!full_name || full_name.length < 3) return res.status(400).json({ error: 'Nama lengkap minimal 3 karakter.' });
     if (!/^[a-z0-9_.]{4,30}$/.test(username)) return res.status(400).json({ error: 'ID pengguna 4–30 karakter: huruf kecil, angka, titik, atau garis bawah.' });
     if (password.length < 6) return res.status(400).json({ error: 'Password minimal 6 karakter.' });
-    if (!unit) return res.status(400).json({ error: 'Unit/ruangan wajib dipilih.' });
 
-    const head = await queryOne('SELECT id FROM head_nurses WHERE unit = ? LIMIT 1', [unit]);
-    if (!head) return res.status(400).json({ error: 'Unit/ruangan tidak valid.' });
+    // Unit tidak diminta saat registrasi → tetapkan ke unit default (KARU pertama).
+    const head = await queryOne('SELECT id, unit FROM head_nurses ORDER BY id LIMIT 1');
+    const assignedUnit = head ? head.unit : 'Umum';
+    const assignedHeadId = head ? head.id : null;
 
     const dup = await queryOne('SELECT id FROM users WHERE username = ?', [username]);
     if (dup) return res.status(409).json({ error: 'ID pengguna sudah dipakai. Silakan pilih yang lain.' });
@@ -140,7 +140,7 @@ async function register(req, res) {
       );
       await conn.execute(
         'INSERT INTO nurses (user_id, unit, head_nurse_id, join_date) VALUES (?, ?, ?, CURDATE())',
-        [u.insertId, unit, head.id]
+        [u.insertId, assignedUnit, assignedHeadId]
       );
       await conn.commit();
       await logAudit(req, { action: 'create', entity: 'users', entityId: u.insertId, detail: 'Registrasi mandiri (perawat)' });

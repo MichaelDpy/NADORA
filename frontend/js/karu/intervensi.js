@@ -42,9 +42,10 @@
           <td style="max-width:220px">${trunc(r.nursing_diagnosis, 60)} ${r.is_plan ? '<span class="badge badge-gray">Rencana</span>' : ''}</td>
           <td class="text-sm">${UI.escapeHtml(r.intervention_type)}</td>
           <td>${UI.badge(r.status)}</td>
-          <td class="text-right"><button class="btn btn-sm btn-primary" data-view="${r.id}">Tinjau</button></td>
+          <td class="text-right" style="white-space:nowrap"><button class="btn btn-sm btn-primary" data-view="${r.id}">Tinjau</button> <button class="btn btn-sm btn-ghost" data-del="${r.id}" title="Hapus">${UI.icon('trash')}</button></td>
         </tr>`).join('')}</tbody></table></div>`;
       list.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => view(b.dataset.view));
+      list.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => del(b.dataset.del));
     } catch (e) { list.innerHTML = UI.emptyState('Gagal memuat: ' + e.message); }
   }
 
@@ -89,6 +90,12 @@
       UI.toast(decision === 'approved' ? 'Intervensi disetujui.' : 'Permintaan revisi terkirim.', 'success');
       load(); Layout.refreshNotifBadge();
     } catch (e) { UI.toast(e.message, 'error'); }
+  }
+
+  async function del(id) {
+    if (!(await UI.confirmDialog('Hapus dokumentasi intervensi ini secara permanen?'))) return;
+    try { await API.del('/api/interventions/' + id); UI.toast('Dokumentasi dihapus.', 'success'); load(); }
+    catch (e) { UI.toast(e.message, 'error'); }
   }
 
   function blk(t, x) { return `<div class="mb-2"><div class="font-semibold text-sm" style="color:var(--primary-700)">${t}</div><div class="prose">${UI.escapeHtml(x)}</div></div>`; }

@@ -87,4 +87,16 @@ async function respond(req, res) {
   res.json({ message: 'Tanggapan tersimpan.' });
 }
 
-module.exports = { listMine, listUnit, getOne, create, respond };
+/** DELETE /api/complaints/:id (KARU) — hapus keluhan. */
+async function remove(req, res) {
+  const headId = req.session.user.head_nurse_id;
+  const row = await queryOne(
+    `SELECT co.id FROM complaints co JOIN nurses n ON n.id = co.nurse_id
+      WHERE co.id = ? AND n.head_nurse_id = ?`, [req.params.id, headId]);
+  if (!row) return res.status(404).json({ error: 'Keluhan tidak ditemukan.' });
+  await query('DELETE FROM complaints WHERE id = ?', [row.id]);
+  await logAudit(req, { action: 'delete', entity: 'complaints', entityId: row.id, detail: 'Dihapus oleh KARU' });
+  res.json({ message: 'Keluhan dihapus.' });
+}
+
+module.exports = { listMine, listUnit, getOne, create, respond, remove };

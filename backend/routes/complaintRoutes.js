@@ -8,5 +8,6 @@ router.get('/', requireRole('karu'), c.listUnit);
 router.get('/:id', c.getOne);
 router.post('/', requireRole('perawat'), c.create);
 router.post('/:id/respond', requireRole('karu'), c.respond);
+router.delete('/:id', requireRole('karu'), c.remove);
 
 module.exports = router;
