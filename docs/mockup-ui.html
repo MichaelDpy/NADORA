@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Mockup NURSINGCARE</title>
+<style>
+  /* Layout: galeri vertikal 6 layar mockup dalam bingkai browser, konsisten dengan design system aplikasi.
+     Palet clinical-blue, Poppins (judul) + Inter (teks). */
+  :root {
+    --primary:#0284c7; --primary-600:#0369a1; --primary-700:#075985;
+    --primary-50:#f0f9ff; --primary-100:#e0f2fe; --secondary:#0891b2;
+    --accent:#16a34a; --warning:#f59e0b; --danger:#dc2626;
+    --bg:#eef4f9; --surface:#ffffff; --surface-2:#f8fafc;
+    --text:#0f2b3d; --muted:#5b7083; --border:#dbe7f0;
+    --accent-soft:#dcfce7; --warning-soft:#fef3c7; --danger-soft:#fee2e2; --primary-soft:#e0f2fe; --muted-soft:#eef2f6;
+    --font:'Inter',system-ui,sans-serif; --head:'Poppins',var(--font);
+    --radius:12px; --shadow:0 10px 30px rgba(15,43,61,.10);
+    color-scheme:light;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+    --bg:#0a1219; --surface:#12212e; --surface-2:#0f1c27; --text:#e6eef5; --muted:#94a9ba; --border:#223445;
+    --primary-50:#0e2634; --primary-100:#123142; --accent-soft:#113524; --warning-soft:#3a2c0b; --danger-soft:#3a1515;
+    --primary-soft:#0e2a3c; --muted-soft:#1a2a38; --shadow:0 12px 32px rgba(0,0,0,.5); color-scheme:dark; } }
+  :root[data-theme="dark"]{
+    --bg:#0a1219; --surface:#12212e; --surface-2:#0f1c27; --text:#e6eef5; --muted:#94a9ba; --border:#223445;
+    --primary-50:#0e2634; --primary-100:#123142; --accent-soft:#113524; --warning-soft:#3a2c0b; --danger-soft:#3a1515;
+    --primary-soft:#0e2a3c; --muted-soft:#1a2a38; --shadow:0 12px 32px rgba(0,0,0,.5); color-scheme:dark; }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.55}
+  h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.2}
+  .wrap{max-width:1140px;margin:0 auto;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .lead{margin-bottom:28px}
+  .lead .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary-600)}
+  .lead h1{font-size:30px;font-weight:700;margin:6px 0 8px}
+  .lead p{color:var(--muted);max-width:60ch;margin:0}
+  .toolbar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .tgl{font:inherit;font-weight:600;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 14px;border-radius:9px;cursor:pointer}
+  .tgl:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+  .shot{margin-bottom:34px}
+  .shot__cap{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .shot__num{font-family:var(--head);font-weight:700;color:var(--primary);font-size:13px;background:var(--primary-50);border:1px solid var(--primary-100);width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none}
+  .shot__cap h2{font-size:17px;font-weight:600}
+  .shot__cap span{color:var(--muted);font-size:13px}
+  .frame{border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+  .chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+  .chrome i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .chrome .u{margin-left:10px;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:4px 12px;font-size:12px;color:var(--muted);flex:1}
+  .screen{overflow:hidden}
+
+  /* mini app shell */
+  .app{display:grid;grid-template-columns:210px 1fr;min-height:430px}
+  .side{background:var(--surface);border-right:1px solid var(--border);padding:14px 12px}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;border-bottom:1px solid var(--border);margin-bottom:10px}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;color:#fff;flex:none}
+  .brand b{font-family:var(--head);font-size:14px}
+  .brand small{display:block;color:var(--muted);font-size:10px}
+  .role{font-size:11px;font-weight:600;color:var(--primary-700);background:var(--primary-50);border-radius:7px;padding:6px 9px;margin-bottom:10px}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:500;font-size:12.5px;text-decoration:none}
+  .nav a.on{background:var(--primary);color:#fff}
+  .nav svg{width:16px;height:16px;flex:none}
+  .main{display:flex;flex-direction:column;min-width:0}
+  .top{height:52px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--surface)}
+  .top b{font-family:var(--head);font-size:15px}
+  .top .sp{flex:1}
+  .av{width:30px;height:30px;border-radius:50%;background:var(--primary-100);color:var(--primary-700);display:grid;place-items:center;font-weight:700;font-size:12px;font-family:var(--head)}
+  .body{padding:18px;background:var(--bg);flex:1}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .cards.c3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+  .stat{display:flex;gap:10px;align-items:flex-start}
+  .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .ic svg{width:19px;height:19px}
+  .ic.b{background:var(--primary-soft);color:var(--primary-600)} .ic.g{background:var(--accent-soft);color:var(--accent)}
+  .ic.o{background:var(--warning-soft);color:var(--warning)} .ic.r{background:var(--danger-soft);color:var(--danger)}
+  .val{font-family:var(--head);font-size:21px;font-weight:700;line-height:1}
+  .lab{font-size:11px;color:var(--muted);margin-top:3px}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+  .panel h4{font-size:13px;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px}
+  .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+  .bg{background:var(--accent-soft);color:#15803d}.bb{background:var(--primary-soft);color:var(--primary-700)}
+  .bo{background:var(--warning-soft);color:#b45309}.br{background:var(--danger-soft);color:#b91c1c}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{text-align:left;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;padding:8px 10px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  td{padding:9px 10px;border-bottom:1px solid var(--border)}
+  .tbl{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+
+  /* form */
+  .fld{margin-bottom:12px}
+  .fld label{display:block;font-weight:600;font-size:12px;margin-bottom:5px}
+  .inp{width:100%;border:1.5px solid var(--border);background:var(--surface);border-radius:8px;padding:9px 11px;font:inherit;font-size:12.5px;color:var(--text)}
+  .ta{min-height:64px}.ta-lg{min-height:150px}
+  .fs{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+  .fs legend{font-family:var(--head);font-weight:600;padding:0 7px;color:var(--primary-700);font-size:12.5px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{font:inherit;font-weight:600;font-size:12.5px;border:none;border-radius:8px;padding:9px 15px;cursor:pointer}
+  .btn-p{background:var(--primary);color:#fff}.btn-g{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+  .hint{font-size:11px;color:var(--muted);margin-top:5px}
+
+  /* rating */
+  .rate{display:flex;gap:5px}
+  .rate b{width:28px;height:28px;border-radius:7px;border:1.5px solid var(--border);display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:700}
+  .rate b.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .score{background:var(--primary-50);border:1px solid var(--primary-100);border-radius:10px;text-align:center;padding:12px}
+  .score .n{font-family:var(--head);font-size:30px;font-weight:700;color:var(--primary-700)}
+
+  .foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:10px;padding-top:20px;border-top:1px solid var(--border)}
+  @media(max-width:720px){ .app{grid-template-columns:1fr} .side{display:none} .cards,.cards.c3{grid-template-columns:1fr 1fr} .grid2,.row2{grid-template-columns:1fr} }
+</style>
+
+<div class="wrap">
+  <div class="lead">
+    <div class="eyebrow">Ilustrasi Inovasi · UI Mockup</div>
+    <h1>NURSINGCARE — Rancangan Antarmuka</h1>
+    <p>Enam tampilan utama sistem supervisi dan dokumentasi keperawatan terintegrasi, konsisten dengan desain aplikasi yang dibangun (palet clinical-blue, tipografi Poppins &amp; Inter).</p>
+    <div class="toolbar"><button class="tgl" id="themeBtn">◐ Ganti Tema</button></div>
+  </div>
+
+  <!-- 1. LOGIN -->
+  <section class="shot">
+    <div class="shot__cap"><span class="shot__num">1</span><h2>Halaman Login</h2><span>Satu pintu masuk untuk seluruh pengguna</span></div>
+    <div class="frame"><div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u">nursingcare.app/login</span></div>
+      <div class="screen"><div style="display:grid;grid-template-columns:1.05fr 1fr;min-height:400px">
+        <div style="background:linear-gradient(140deg,#075985,#0284c7 55%,#0891b2);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:12px"><div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center">❤</div><div><b style="font-family:var(--head);font-size:18px">NURSINGCARE</b><div style="font-size:11px;opacity:.85">Nursing Supervision System</div></div></div>
+          <div><h2 style="color:#fff;font-size:24px;line-height:1.25;margin-bottom:12px">Supervisi &amp; Dokumentasi Keperawatan dalam Satu Sistem</h2>
+            <div style="display:flex;gap:10px;align-items:center;font-size:13px;opacity:.95;margin-top:8px">✓ Dokumentasi SBAR &amp; Intervensi terpusat</div>
+            <div style="display:flex;gap:10px;align-items:center;font-size:13px;opacity:.95;margin-top:8px">✓ Penilaian kinerja otomatis &amp; objektif</div>
+            <div style="display:flex;gap:10px;align-items:center;font-size:13px;opacity:.95;margin-top:8px">✓ Monitoring real-time untuk Kepala Ruang</div></div>
+          <div style="font-size:11px;opacity:.7">© 2026 NURSINGCARE</div>
+        </div>
+        <div style="padding:34px 30px;display:flex;flex-direction:column;justify-content:center;background:var(--bg)">
+          <h2 style="font-size:21px">Selamat Datang</h2>
+          <p style="color:var(--muted);font-size:13px;margin:4px 0 20px">Masuk menggunakan ID pengguna dan password Anda.</p>
+          <div class="fld"><label>ID Pengguna</label><div class="inp">karu</div></div>
+          <div class="fld"><label>Password</label><div class="inp" style="display:flex;justify-content:space-between;align-items:center">•••••••• <span style="color:var(--muted)">👁</span></div></div>
+          <button class="btn btn-p" style="width:100%;padding:11px;margin-top:4px">Masuk</button>
+          <div style="margin-top:16px;padding:12px 14px;background:var(--primary-50);border:1px solid var(--primary-100);border-radius:9px;font-size:11.5px">
+            <b style="color:var(--primary-700);font-size:10.5px;letter-spacing:.04em">AKUN DEMO</b>
+            <div style="display:flex;justify-content:space-between;margin-top:5px">Kepala Ruang <span>karu / karu123</span></div>
+            <div style="display:flex;justify-content:space-between">Perawat <span>perawat1 / perawat123</span></div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 2. DASHBOARD KARU -->
+  <section class="shot">
+    <div class="shot__cap"><span class="shot__num">2</span><h2>Dashboard Kepala Ruang</h2><span>Pusat kendali supervisi &amp; kinerja</span></div>
+    <div class="frame"><div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u">nursingcare.app/karu/dashboard</span></div>
+      <div class="screen"><div class="app">
+        <aside class="side">
+          <div class="brand"><div class="logo">❤</div><div><b>NURSINGCARE</b><small>Supervision System</small></div></div>
+          <div class="role">◉ Kepala Ruang · Ruang Melati</div>
+          <nav class="nav">
+            <a class="on">▦ Dashboard</a><a>▤ Monitoring SBAR</a><a>✔ Monitoring Intervensi</a>
+            <a>▦ Monitoring Absensi</a><a>▣ Manajemen Jadwal</a><a>★ Penilaian Kinerja</a><a>⚠ Keluhan &amp; Kendala</a></nav>
+        </aside>
+        <div class="main">
+          <div class="top"><b>Dashboard Kepala Ruang</b><div class="sp"></div><span style="color:var(--muted)">🔔</span><div class="av">SR</div></div>
+          <div class="body">
+            <div class="cards">
+              <div class="card"><div class="stat"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/></svg></div><div><div class="val">5</div><div class="lab">Total Perawat</div></div></div></div>
+              <div class="card"><div class="stat"><div class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><div class="val">4</div><div class="lab">Bertugas Hari Ini</div></div></div></div>
+              <div class="card"><div class="stat"><div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><div class="val">2</div><div class="lab">Belum Absensi</div></div></div></div>
+              <div class="card"><div class="stat"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><div class="val">3</div><div class="lab">Menunggu Verifikasi</div></div></div></div>
+            </div>
+            <div class="grid2">
+              <div class="panel"><h4>Tren Dokumentasi (7 Hari)</h4><svg viewBox="0 0 320 130" width="100%" height="130" aria-hidden="true">
+                <polyline fill="none" stroke="var(--primary)" stroke-width="2.5" points="10,95 60,70 110,78 160,45 210,55 260,30 310,40"/>
+                <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="10,110 60,100 110,88 160,92 210,70 260,78 310,60"/>
+                <g fill="var(--primary)"><circle cx="160" cy="45" r="3"/><circle cx="260" cy="30" r="3"/></g></svg></div>
+              <div class="panel"><h4>Distribusi Kehadiran</h4>
+                <div style="display:grid;place-items:center;margin:4px 0"><svg viewBox="0 0 90 90" width="120" height="120">
+                  <circle cx="45" cy="45" r="32" fill="none" stroke="var(--accent)" stroke-width="16" stroke-dasharray="130 200" transform="rotate(-90 45 45)"/>
+                  <circle cx="45" cy="45" r="32" fill="none" stroke="var(--warning)" stroke-width="16" stroke-dasharray="30 200" stroke-dashoffset="-130" transform="rotate(-90 45 45)"/>
+                  <circle cx="45" cy="45" r="32" fill="none" stroke="var(--primary)" stroke-width="16" stroke-dasharray="20 200" stroke-dashoffset="-160" transform="rotate(-90 45 45)"/></svg></div>
+                <div style="display:flex;gap:10px;justify-content:center;font-size:11px;color:var(--muted)"><span>● Hadir</span><span>● Terlambat</span><span>● Izin</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 3. DASHBOARD PERAWAT -->
+  <section class="shot">
+    <div class="shot__cap"><span class="shot__num">3</span><h2>Dashboard Perawat</h2><span>Ringkasan tugas &amp; dokumentasi</span></div>
+    <div class="frame"><div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u">nursingcare.app/perawat/dashboard</span></div>
+      <div class="screen"><div class="app">
+        <aside class="side">
+          <div class="brand"><div class="logo">❤</div><div><b>NURSINGCARE</b><small>Supervision System</small></div></div>
+          <div class="role">◉ Perawat Pelaksana</div>
+          <nav class="nav"><a class="on">▦ Dashboard</a><a>▤ Laporan SBAR</a><a>✔ Intervensi</a><a>▦ Absensi</a><a>▣ Jadwal Dinas</a><a>⚠ Keluhan</a><a>★ Evaluasi Kinerja</a></nav>
+        </aside>
+        <div class="main">
+          <div class="top"><b>Dashboard Perawat</b><div class="sp"></div><span style="color:var(--muted)">🔔</span><div class="av">BS</div></div>
+          <div class="body">
+            <div class="card" style="background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;margin-bottom:14px;display:flex;align-items:center;gap:14px">
+              <div class="av" style="width:48px;height:48px;background:rgba(255,255,255,.2);color:#fff;font-size:16px">BS</div>
+              <div style="flex:1"><h3 style="color:#fff;font-size:17px">Ns. Budi Santoso, S.Kep</h3><div style="opacity:.9;font-size:12px">ID: perawat1 · Ruang Melati</div></div>
+              <div style="text-align:right"><div style="opacity:.85;font-size:11px">Shift hari ini</div><div style="font-family:var(--head);font-size:17px;font-weight:700">Pagi</div></div>
+            </div>
+            <div class="cards">
+              <div class="card"><div class="stat"><div class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><span class="badge bg">Hadir</span><div class="lab" style="margin-top:4px">Masuk 07.04</div></div></div></div>
+              <div class="card"><div class="stat"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><div class="val">12</div><div class="lab">Laporan SBAR</div></div></div></div>
+              <div class="card"><div class="stat"><div class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><div class="val">9</div><div class="lab">Intervensi</div></div></div></div>
+              <div class="card"><div class="stat"><div class="ic o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><div class="val">2</div><div class="lab">Menunggu Verifikasi</div></div></div></div>
+            </div>
+            <div class="panel"><h4>Perkembangan Nilai Kinerja</h4><svg viewBox="0 0 320 110" width="100%" height="110" aria-hidden="true">
+              <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="10,80 80,60 150,55 220,38 300,30"/>
+              <circle cx="300" cy="30" r="4" fill="var(--accent)"/></svg></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 4. FORM SBAR -->
+  <section class="shot">
+    <div class="shot__cap"><span class="shot__num">4</span><h2>Form Pengisian SBAR</h2><span>Komunikasi terstruktur Situation–Background–Assessment–Recommendation</span></div>
+    <div class="frame"><div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u">nursingcare.app/perawat/sbar</span></div>
+      <div class="screen"><div style="padding:20px;background:var(--bg)">
+        <div style="max-width:620px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px">
+          <h3 style="font-size:16px;margin-bottom:14px">Buat Laporan SBAR</h3>
+          <div class="fld"><label>Pasien *</label><div class="inp">Tn. Hartono — RM-0001</div></div>
+          <fieldset class="fs"><legend>S — Situation</legend><div class="inp ta">Pasien mengeluh nyeri pada luka ulkus kaki kanan, skala nyeri 6/10, luka tampak kemerahan.</div></fieldset>
+          <fieldset class="fs"><legend>B — Background</legend><div class="inp ta">Riwayat DM Tipe 2 sejak 8 tahun, GDS terakhir 240 mg/dL. Dirawat hari ke-3 dengan ulkus diabetikum grade 2.</div></fieldset>
+          <fieldset class="fs"><legend>A — Assessment</legend><div class="inp ta">TD 140/90 mmHg, Nadi 92x/menit, Suhu 37.8°C, luka berbau, risiko infeksi meningkat.</div></fieldset>
+          <fieldset class="fs"><legend>R — Recommendation</legend><div class="inp ta">Konsul dokter untuk evaluasi antibiotik, perawatan luka 2x/hari, monitoring gula darah ketat.</div></fieldset>
+          <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-g">Simpan Draft</button><button class="btn btn-p">➤ Kirim ke KARU</button></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 5. FORM INTERVENSI -->
+  <section class="shot">
+    <div class="shot__cap"><span class="shot__num">5</span><h2>Form Dokumentasi Intervensi</h2><span>Kolom penjelasan luas — perawat menguraikan tindakan secara detail</span></div>
+    <div class="frame"><div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u">nursingcare.app/perawat/intervensi</span></div>
+      <div class="screen"><div style="padding:20px;background:var(--bg)">
+        <div style="max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px">
+          <h3 style="font-size:16px;margin-bottom:14px">Dokumentasi Intervensi Keperawatan</h3>
+          <div class="row2"><div class="fld"><label>Pasien *</label><div class="inp">Tn. Hartono — RM-0001</div></div><div class="fld"><label>Jenis Intervensi *</label><div class="inp">Perawatan Luka</div></div></div>
+          <div class="fld"><label>Diagnosis Keperawatan *</label><div class="inp">Kerusakan integritas jaringan b.d. ulkus diabetikum</div></div>
+          <div style="background:var(--surface-2);border-radius:10px;padding:11px 13px;margin-bottom:12px;font-size:12px"><label style="font-weight:600">☐ Ini adalah RENCANA intervensi (belum dilakukan)</label><div class="hint">Jangan menandai tindakan selesai bila belum benar-benar dilakukan.</div></div>
+          <div class="fld"><label>Penjelasan Detail Intervensi *</label>
+            <div class="inp ta-lg">Melakukan perawatan luka ulkus kaki kanan dengan teknik aseptik. Luka dibersihkan menggunakan NaCl 0.9%, jaringan nekrotik didebridement secara konservatif, kemudian diberi topikal sesuai advis dan ditutup kasa steril. Pasien diedukasi untuk menjaga kaki tetap kering dan tidak menapak pada area luka…</div>
+            <div class="hint">Uraikan alasan, proses pelaksanaan, dan hasil tindakan (min. 20 karakter).</div></div>
+          <div class="row2"><div class="fld"><label>Respons Pasien</label><div class="inp ta">Kooperatif, nyeri saat perawatan 4/10, tidak ada perdarahan aktif.</div></div><div class="fld"><label>Evaluasi</label><div class="inp ta">Masalah teratasi sebagian, risiko infeksi menurun.</div></div></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-g">Simpan Draft</button><button class="btn btn-p">➤ Kirim ke KARU</button></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 6. MONITORING KINERJA -->
+  <section class="shot">
+    <div class="shot__cap"><span class="shot__num">6</span><h2>Monitoring &amp; Penilaian Kinerja</h2><span>Skor akhir dihitung otomatis dari 9 aspek berbobot</span></div>
+    <div class="frame"><div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u">nursingcare.app/karu/penilaian</span></div>
+      <div class="screen"><div style="padding:20px;background:var(--bg)">
+        <div class="grid2" style="align-items:start">
+          <div class="panel"><h4>Beri Penilaian Kinerja — Ns. Budi Santoso</h4>
+            <table><tbody>
+              <tr><td>Kedisiplinan &amp; Ketepatan Waktu</td><td><div class="rate"><b class="on">1</b><b class="on">2</b><b class="on">3</b><b class="on">4</b><b class="on">5</b></div></td></tr>
+              <tr><td>Kehadiran</td><td><div class="rate"><b class="on">1</b><b class="on">2</b><b class="on">3</b><b class="on">4</b><b class="on">5</b></div></td></tr>
+              <tr><td>Kelengkapan Dokumentasi ASKEP</td><td><div class="rate"><b class="on">1</b><b class="on">2</b><b class="on">3</b><b class="on">4</b><b>5</b></div></td></tr>
+              <tr><td>Ketepatan Laporan SBAR</td><td><div class="rate"><b class="on">1</b><b class="on">2</b><b class="on">3</b><b class="on">4</b><b class="on">5</b></div></td></tr>
+              <tr><td>Pelaksanaan Intervensi</td><td><div class="rate"><b class="on">1</b><b class="on">2</b><b class="on">3</b><b class="on">4</b><b>5</b></div></td></tr>
+            </tbody></table>
+            <div class="hint" style="margin-top:8px">…dan 4 aspek lainnya (kepatuhan SOP, komunikasi, tanggung jawab, ketepatan pelaporan)</div>
+          </div>
+          <div>
+            <div class="score" style="margin-bottom:12px"><div class="lab">Skor Akhir (otomatis)</div><div class="n">90.8</div><span class="badge bg">Sangat Baik</span></div>
+            <div class="panel"><h4>Riwayat Penilaian</h4>
+              <div class="tbl"><table>
+                <thead><tr><th>Periode</th><th>Skor</th><th>Predikat</th></tr></thead>
+                <tbody>
+                  <tr><td>Nov 2026</td><td><b>90.8</b></td><td><span class="badge bg">Sangat Baik</span></td></tr>
+                  <tr><td>Okt 2026</td><td><b>86.0</b></td><td><span class="badge bb">Baik</span></td></tr>
+                  <tr><td>Sep 2026</td><td><b>82.4</b></td><td><span class="badge bb">Baik</span></td></tr>
+                </tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="foot">Mockup antarmuka NURSINGCARE — konsisten dengan aplikasi web yang dibangun (HTML/CSS/JS + Node.js/Express + MySQL).</div>
+</div>
+
+<script>
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var r=document.documentElement, cur=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',cur);
+  });
+</script>
+</html>
