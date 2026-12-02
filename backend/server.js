@@ -95,14 +95,15 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 3000;
 
 async function start() {
-  // Inisialisasi otomatis (buat tabel + seed bila kosong) — berguna untuk deploy.
-  if (process.env.AUTO_MIGRATE === 'true') {
+  // Inisialisasi otomatis (buat tabel + seed bila kosong) — berjalan default.
+  // Idempoten: aman diulang; set AUTO_MIGRATE=false untuk menonaktifkan.
+  if (process.env.AUTO_MIGRATE !== 'false') {
     try {
       const { ensureInit } = require('../database/init');
       await ensureInit();
     } catch (err) {
-      console.error('⚠ AUTO_MIGRATE gagal:', err.message);
-      // Tetap jalankan server; database bisa diperbaiki terpisah.
+      console.error('⚠ Inisialisasi database gagal:', err.message);
+      // Tetap jalankan server; cek /api/health untuk diagnosa.
     }
   }
 

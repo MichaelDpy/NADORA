@@ -29,13 +29,15 @@ async function ensureInit() {
       console.log('✓ Skema tabel dibuat.');
     }
 
-    // 2. Apakah data sudah ada? (cek tabel roles)
-    const [roles] = await conn.query('SELECT COUNT(*) AS n FROM roles');
-    if (roles[0].n === 0) {
-      console.log('→ Database kosong, mengisi data demo...');
+    // 2. Apakah akun sudah ada? (cek tabel users — yang dipakai login)
+    const [users] = await conn.query('SELECT COUNT(*) AS n FROM users');
+    if (users[0].n === 0) {
+      console.log('→ Belum ada akun, mengisi data demo...');
       await runSeed(conn);
+      const [after] = await conn.query('SELECT COUNT(*) AS n FROM users');
+      console.log(`✓ Seed selesai. Jumlah akun sekarang: ${after[0].n}`);
     } else {
-      console.log('✓ Data sudah ada, seed dilewati.');
+      console.log(`✓ Data sudah ada (${users[0].n} akun), seed dilewati.`);
     }
   } finally {
     await conn.end();
