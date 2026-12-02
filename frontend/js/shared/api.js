@@ -11,7 +11,22 @@ const API = (() => {
     return csrfToken;
   }
 
+  // Mencegah pengiriman ganda: request mutasi (POST/PUT/DELETE) yang identik
+  // dan masih berjalan akan memakai promise yang sama, bukan membuat baris baru.
+  const inFlight = new Map();
+
   async function request(method, url, body) {
+    if (method !== 'GET') {
+      const key = method + ' ' + url + ' ' + (body !== undefined ? JSON.stringify(body) : '');
+      if (inFlight.has(key)) return inFlight.get(key);
+      const p = doRequest(method, url, body).finally(() => inFlight.delete(key));
+      inFlight.set(key, p);
+      return p;
+    }
+    return doRequest(method, url, body);
+  }
+
+  async function doRequest(method, url, body) {
     const opts = {
       method,
       credentials: 'same-origin',

@@ -36,16 +36,26 @@
         <div class="card">
           <div class="card__head"><div class="card__title">Ubah Password</div></div>
           <form id="passForm">
-            <div class="field"><label>Password Lama *</label><input class="input" type="password" id="cur" /></div>
+            <div class="field"><label>Password Lama *</label>
+              <div class="input-group"><input class="input" type="password" id="cur" style="padding-right:44px" /><button type="button" class="toggle-pass" id="eyeCur" aria-label="Tampilkan password"></button></div>
+            </div>
             <div class="form-row">
-              <div class="field"><label>Password Baru *</label><input class="input" type="password" id="new1" /></div>
-              <div class="field"><label>Konfirmasi *</label><input class="input" type="password" id="new2" /></div>
+              <div class="field"><label>Password Baru *</label>
+                <div class="input-group"><input class="input" type="password" id="new1" style="padding-right:44px" /><button type="button" class="toggle-pass" id="eyeNew1" aria-label="Tampilkan password"></button></div>
+              </div>
+              <div class="field"><label>Konfirmasi *</label>
+                <div class="input-group"><input class="input" type="password" id="new2" style="padding-right:44px" /><button type="button" class="toggle-pass" id="eyeNew2" aria-label="Tampilkan password"></button></div>
+              </div>
             </div>
             <button class="btn btn-ghost" id="savePass">Ubah Password</button>
           </form>
         </div>
       </div>
     </div>`;
+
+  UI.wireEye(document.getElementById('eyeCur'), document.getElementById('cur'));
+  UI.wireEye(document.getElementById('eyeNew1'), document.getElementById('new1'));
+  UI.wireEye(document.getElementById('eyeNew2'), document.getElementById('new2'));
 
   document.getElementById('saveProf').onclick = async (e) => {
     e.preventDefault();

@@ -144,5 +144,21 @@ const UI = (() => {
   }
   function spinner() { return '<div class="spinner" role="status" aria-label="Memuat"></div>'; }
 
-  return { icon, toast, modal, closeModal, confirmDialog, escapeHtml, fmtDate, fmtDateTime, fmtTime, initials, badge, emptyState, spinner };
+  /** Hubungkan tombol mata untuk show/hide sebuah input password. */
+  function wireEye(btn, input) {
+    if (!btn || !input) return;
+    btn.type = 'button';
+    const render = () => {
+      btn.innerHTML = icon(input.type === 'password' ? 'eye' : 'eyeoff', '');
+      const svg = btn.querySelector('svg'); if (svg) svg.style.cssText = 'width:18px;height:18px';
+    };
+    render();
+    btn.addEventListener('click', () => {
+      input.type = input.type === 'password' ? 'text' : 'password';
+      btn.setAttribute('aria-label', input.type === 'password' ? 'Tampilkan password' : 'Sembunyikan password');
+      render();
+    });
+  }
+
+  return { icon, toast, modal, closeModal, confirmDialog, escapeHtml, fmtDate, fmtDateTime, fmtTime, initials, badge, emptyState, spinner, wireEye };
 })();

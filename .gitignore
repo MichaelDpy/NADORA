@@ -1,6 +1,7 @@
 node_modules/
 .env
 *.log
+docs/
 npm-debug.log*
 .DS_Store
 frontend/assets/uploads/*

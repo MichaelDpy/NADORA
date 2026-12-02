@@ -14,11 +14,8 @@
     if (user) window.location.href = user.role === 'karu' ? '/karu/dashboard.html' : '/perawat/dashboard.html';
   }).catch(() => {});
 
-  toggle.addEventListener('click', () => {
-    const show = pass.type === 'password';
-    pass.type = show ? 'text' : 'password';
-    toggle.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
-  });
+  UI.wireEye(toggle, pass);
+  UI.wireEye(document.getElementById('toggleConfirm'), document.getElementById('confirm'));
 
   function showError(msg) { alertMsg.textContent = msg; alertBox.classList.add('show'); }
 

@@ -70,7 +70,7 @@ Buka browser ke **<http://localhost:3000>** → otomatis diarahkan ke halaman lo
 
 ### ☁️ Deploy online (Railway)
 
-Aplikasi siap di-deploy ke **Railway** (menjalankan server + MySQL). Panduan langkah demi langkah ada di **[docs/deploy-railway.md](docs/deploy-railway.md)**. Ringkasnya: push ke GitHub → buat proyek Railway dari repo → tambah database MySQL → set `DATABASE_URL=${{ MySQL.MYSQL_URL }}`, `AUTO_MIGRATE=true`, `NODE_ENV=production`, dan `SESSION_SECRET` → generate domain. Tabel & data demo terbuat otomatis saat start pertama.
+Aplikasi siap di-deploy ke **Railway** (menjalankan server + MySQL). Panduan langkah demi langkah tersimpan terpisah (di luar repo, folder `akun-demo/docs`). Ringkasnya: push ke GitHub → buat proyek Railway dari repo → tambah database MySQL → set `DATABASE_URL=${{ MySQL.MYSQL_URL }}`, `AUTO_MIGRATE=true`, `NODE_ENV=production`, dan `SESSION_SECRET` → generate domain. Tabel & data demo terbuat otomatis saat start pertama.
 
 ---
 
@@ -120,7 +120,6 @@ nursingcare/
 │  ├─ karu/                # 10 halaman KARU
 │  ├─ perawat/             # 10 halaman perawat
 │  └─ assets/
-├─ docs/                   # konsep ilmiah & referensi (terpisah)
 ├─ .env.example
 └─ package.json
 ```

@@ -74,7 +74,10 @@
             </div>
             <div class="field">
               <label for="confirm">Ulangi Password</label>
-              <input class="input" type="password" id="confirm" autocomplete="new-password" placeholder="Ketik ulang" required />
+              <div class="input-group">
+                <input class="input" type="password" id="confirm" autocomplete="new-password" placeholder="Ketik ulang" required style="padding-right:44px" />
+                <button type="button" class="toggle-pass" id="toggleConfirm" aria-label="Tampilkan password"></button>
+              </div>
             </div>
           </div>
           <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Daftar</button>
