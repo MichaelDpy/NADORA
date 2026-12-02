@@ -66,7 +66,7 @@ const Layout = (() => {
       <div class="sidebar__brand">
         <div class="sidebar__logo">${UI.icon('heart')}</div>
         <div>
-          <div class="sidebar__title">NURSINGCARE</div>
+          <div class="sidebar__title">NADORA</div>
           <div class="sidebar__subtitle">Nursing Supervision System</div>
         </div>
       </div>

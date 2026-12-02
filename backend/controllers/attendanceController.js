@@ -5,11 +5,12 @@
  */
 const { query, queryOne } = require('../config/db');
 const { logAudit } = require('../utils/audit');
+const { nowSql, todaySql, wibHM } = require('../utils/time');
 
-function todayStr() { return new Date().toISOString().slice(0, 10); }
-function nowStr() { return new Date().toISOString().slice(0, 19).replace('T', ' '); }
+function todayStr() { return todaySql(); }   // tanggal hari ini (WIB)
+function nowStr() { return nowSql(); }        // datetime sekarang (WIB)
 
-/** Tentukan apakah terlambat berdasarkan shift hari ini & toleransi. */
+/** Tentukan apakah terlambat berdasarkan shift hari ini & toleransi (jam WIB). */
 async function determineLateStatus(nurseId) {
   const sch = await queryOne(
     `SELECT shift FROM schedules WHERE nurse_id = ? AND work_date = ?`, [nurseId, todayStr()]
@@ -23,10 +24,11 @@ async function determineLateStatus(nurseId) {
   if (shift === 'libur') return 'hadir';
   const start = starts[shift] || '07:00';
   const tol = Number(process.env.LATE_TOLERANCE_MINUTES || 15);
-  const now = new Date();
-  const [h, m] = start.split(':').map(Number);
-  const limit = new Date(now); limit.setHours(h, m + tol, 0, 0);
-  return now > limit ? 'terlambat' : 'hadir';
+  const { h, m } = wibHM();
+  const nowMin = h * 60 + m;
+  const [sh, sm] = start.split(':').map(Number);
+  const limitMin = sh * 60 + sm + tol;
+  return nowMin > limitMin ? 'terlambat' : 'hadir';
 }
 
 /** GET /api/attendance/today (perawat) */

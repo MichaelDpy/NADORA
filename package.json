@@ -1,7 +1,7 @@
 {
   "name": "nursingcare",
   "version": "1.0.0",
-  "description": "NURSINGCARE - Integrated Nursing Supervision and Documentation System",
+  "description": "NADORA - Integrated Nursing Supervision and Documentation System",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
@@ -21,7 +21,7 @@
     "supervision",
     "ehr"
   ],
-  "author": "Kelompok NURSINGCARE",
+  "author": "Kelompok NADORA",
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -2,8 +2,9 @@
  * Controller Dashboard: agregasi statistik & data grafik.
  */
 const { query, queryOne } = require('../config/db');
+const { todaySql } = require('../utils/time');
 
-function today() { return new Date().toISOString().slice(0, 10); }
+function today() { return todaySql(); }
 
 /** GET /api/dashboard/karu */
 async function karu(req, res) {

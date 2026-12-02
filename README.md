@@ -1,4 +1,4 @@
-    # NURSINGCARE
+    # NADORA
 ### Integrated Nursing Supervision and Documentation System
 
 Sistem informasi berbasis web yang mengintegrasikan **supervisi kepala ruang (KARU)** dengan **dokumentasi asuhan keperawatan (ASKEP)** oleh perawat. Dibangun dengan HTML/CSS/JavaScript murni di sisi frontend serta Node.js + Express + MySQL di sisi backend, dengan keamanan berbasis peran (RBAC).
@@ -136,4 +136,4 @@ nursingcare/
 
 ---
 
-© 2026 Kelompok NURSINGCARE — untuk keperluan akademik/inovasi pelayanan keperawatan.
+© 2026 Kelompok NADORA — untuk keperluan akademik/inovasi pelayanan keperawatan.

@@ -14,6 +14,7 @@ const { runSeed } = require('./seed');
 async function ensureInit() {
   const conn = await mysql.createConnection({ ...buildConfig(), multipleStatements: true });
   try {
+    await conn.query("SET time_zone = '+07:00'");
     const dbName = conn.config.database;
 
     // 1. Apakah skema sudah ada? (cek tabel 'users')

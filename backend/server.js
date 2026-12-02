@@ -1,6 +1,9 @@
 /**
- * NURSINGCARE - Server utama (Node.js + Express)
+ * NADORA - Server utama (Node.js + Express)
  */
+// Zona waktu default proses → WIB (Asia/Jakarta).
+process.env.TZ = process.env.TZ || 'Asia/Jakarta';
+
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
@@ -25,6 +28,9 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", 'https://cdn.jsdelivr.net'],
+        // Izinkan event handler inline (onclick dsb) — TIDAK mengizinkan <script> inline,
+        // sehingga proteksi XSS tetap terjaga (semua output di-escape).
+        scriptSrcAttr: ["'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         imgSrc: ["'self'", 'data:'],
@@ -109,7 +115,7 @@ async function start() {
 
   app.listen(PORT, () => {
     console.log('='.repeat(52));
-    console.log('  NURSINGCARE server berjalan');
+    console.log('  NADORA server berjalan');
     console.log(`  → Port: ${PORT}`);
     console.log(`  → Mode: ${isProd ? 'production' : 'development'}`);
     console.log('='.repeat(52));

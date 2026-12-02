@@ -11,18 +11,22 @@ const bcrypt = require('bcryptjs');
 const mysql = require('mysql2/promise');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
-const UNIT = 'Ruang Melati';
+const { wibDate } = require('../backend/utils/time');
 
+const UNIT = 'Ruang Melati';
+const pad = (n) => String(n).padStart(2, '0');
+
+// Tanggal "N hari dari sekarang" menurut WIB → 'YYYY-MM-DD'.
 function dateOffset(days) {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  const w = wibDate();
+  w.setUTCDate(w.getUTCDate() + days);
+  return `${w.getUTCFullYear()}-${pad(w.getUTCMonth() + 1)}-${pad(w.getUTCDate())}`;
 }
+// Datetime "N hari dari sekarang" pada jam WIB tertentu → 'YYYY-MM-DD HH:MM:SS'.
 function dtOffset(days, hour = 9, min = 0) {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  d.setHours(hour, min, 0, 0);
-  return d.toISOString().slice(0, 19).replace('T', ' ');
+  const w = wibDate();
+  w.setUTCDate(w.getUTCDate() + days);
+  return `${w.getUTCFullYear()}-${pad(w.getUTCMonth() + 1)}-${pad(w.getUTCDate())} ${pad(hour)}:${pad(min)}:00`;
 }
 
 const { buildConfig } = require('../backend/config/db');
@@ -315,6 +319,7 @@ if (require.main === module) {
   (async () => {
     const conn = await mysql.createConnection({ ...buildConfig(), multipleStatements: true });
     try {
+      await conn.query("SET time_zone = '+07:00'");
       await runSeed(conn);
     } catch (err) {
       console.error('✗ Seed gagal:', err.message);

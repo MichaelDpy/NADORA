@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Daftar Akun — NADORA</title>
+  <meta name="description" content="Daftar akun perawat pada sistem NADORA" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/login.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <!-- Panel brand / ilustrasi -->
+    <section class="login-hero">
+      <div class="hero-brand">
+        <div class="hero-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </div>
+        <div>
+          <h1>NADORA</h1>
+          <p>Integrated Nursing Supervision &amp; Documentation</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <h2>Bergabung sebagai Perawat</h2>
+        <p>Daftarkan akun untuk mulai mendokumentasikan asuhan keperawatan, melakukan absensi, melihat jadwal dinas, dan berkoordinasi dengan kepala ruang.</p>
+        <ul class="hero-features">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Dokumentasi SBAR &amp; Intervensi digital</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Absensi &amp; jadwal dinas dalam satu tempat</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Evaluasi kinerja yang transparan</li>
+        </ul>
+      </div>
+
+      <div class="hero-foot">© 2026 NADORA · Sistem Supervisi &amp; Dokumentasi Keperawatan</div>
+    </section>
+
+    <!-- Panel form daftar -->
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="mobile-brand">
+          <div class="hero-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </div>
+          <div><h1>NADORA</h1><p>Nursing Supervision System</p></div>
+        </div>
+
+        <h2>Daftar Akun</h2>
+        <p class="sub">Buat akun perawat baru. Pilih unit/ruangan tempat Anda bertugas.</p>
+
+        <div class="alert" id="alert" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span id="alertMsg"></span>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label for="full_name">Nama Lengkap</label>
+            <input class="input" type="text" id="full_name" autocomplete="name" placeholder="Mis. Ns. Nadia Putri, S.Kep" required />
+          </div>
+          <div class="field">
+            <label for="username">ID Pengguna</label>
+            <input class="input" type="text" id="username" autocomplete="username" placeholder="Huruf kecil/angka, mis. nadia.putri" required />
+          </div>
+          <div class="field">
+            <label for="unit">Unit / Ruangan</label>
+            <select class="select" id="unit" required><option value="">Memuat daftar unit…</option></select>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-group">
+                <input class="input" type="password" id="password" autocomplete="new-password" placeholder="Min. 6 karakter" required style="padding-right:44px" />
+                <button type="button" class="toggle-pass" id="togglePass" aria-label="Tampilkan password">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="confirm">Ulangi Password</label>
+              <input class="input" type="password" id="confirm" autocomplete="new-password" placeholder="Ketik ulang" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Daftar</button>
+        </form>
+
+        <p class="text-sm text-muted" style="text-align:center;margin-top:18px">
+          Sudah punya akun? <a href="/login.html" style="font-weight:600">Masuk di sini</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/shared/api.js"></script>
+  <script src="/js/shared/ui.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

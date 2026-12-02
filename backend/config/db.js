@@ -43,6 +43,12 @@ function buildConfig(extra = {}) {
 
 const pool = mysql.createPool(buildConfig());
 
+// Setel zona waktu sesi ke WIB (+07:00) untuk setiap koneksi baru,
+// agar NOW() dan DEFAULT CURRENT_TIMESTAMP menyimpan waktu WIB.
+pool.on('connection', (conn) => {
+  conn.query("SET time_zone = '+07:00'");
+});
+
 /** Helper query: mengembalikan baris hasil. */
 async function query(sql, params = []) {
   const [rows] = await pool.execute(sql, params);

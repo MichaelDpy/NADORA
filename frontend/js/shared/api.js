@@ -1,4 +1,4 @@
-/* API client ringan untuk NURSINGCARE.
+/* API client ringan untuk NADORA.
    Menangani CSRF token, parsing JSON, dan error terpusat. */
 const API = (() => {
   let csrfToken = null;

@@ -1,4 +1,4 @@
-# Panduan Deploy NURSINGCARE ke Railway
+# Panduan Deploy NADORA ke Railway
 
 Railway menjalankan server Express apa adanya dan menyediakan MySQL dalam satu proyek, sehingga aplikasi ini bisa online dengan sedikit konfigurasi. Panduan ini mengasumsikan kode sudah di-push ke GitHub (lihat bagian akhir).
 
@@ -19,7 +19,7 @@ Railway menjalankan server Express apa adanya dan menyediakan MySQL dalam satu p
 
 ### 1. Buat proyek dari GitHub
 - Masuk ke <https://railway.app> (login dengan GitHub).
-- **New Project → Deploy from GitHub repo →** pilih repo NURSINGCARE.
+- **New Project → Deploy from GitHub repo →** pilih repo NADORA.
 - Railway mendeteksi Node.js otomatis (Nixpacks), menjalankan `npm install` lalu `npm start`.
 
 > Jika package.json **tidak** berada di root repo (mis. repo Anda berisi folder `nursingcare/`), buka **service → Settings → Root Directory** dan isi `nursingcare`.
@@ -58,7 +58,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 
 ### 5. Buka website
 - **service aplikasi → Settings → Networking → Generate Domain**.
-- Buka URL yang muncul → halaman login NURSINGCARE.
+- Buka URL yang muncul → halaman login NADORA.
 - Masuk dengan akun demo: **karu / karu123** atau **perawat1 / perawat123**.
 
 ### 6. (Opsional) Setelah berhasil
@@ -82,7 +82,7 @@ Dari dalam folder `nursingcare/`:
 ```bash
 git init
 git add .
-git commit -m "Initial commit: NURSINGCARE"
+git commit -m "Initial commit: NADORA"
 git branch -M main
 git remote add origin https://github.com/USERNAME/NAMA-REPO.git
 git push -u origin main
